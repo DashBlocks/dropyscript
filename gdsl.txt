@@ -119,25 +119,41 @@ go_backward                       ...               ...          | ...=backward 
 [sound]==========================================================|==========================|
 play_sound_until_done             playuntildone     SOUND_MENU   |                          | SOUND_MENU:sound_sounds_menu=make gh issue if this bothers u
 start_sound                       play              ...          |                          | ...=make gh issue if this bothers u
+play_sound_from_and_until_done    playfromuntildone SOUND_MENU,FROM |                       | ...=make gh issue if this bothers u
+start_sound_from                  playfrom          ...          |                          | ...=make gh issue if this bothers u
+stop_sound                        stop              SOUND_MENU   |                          | ...=make gh issue if this bothers u
 stop_all_sounds                   stopallsounds                  |                          |
 change_pitch_effect               changeeffectby    VALUE        | EFFECT=PITCH             |
 change_pan_effect                 ...               ...          | ...=PAN                  |
+change_highpass_effect            ...               ...          | ...=HIGHPASS             |
+change_lowpass_effect             ...               ...          | ...=LOWPASS              |
 set_pitch_effect                  seteffectto       ...          | ...=PITCH                |
 set_pan_effect                    ...               ...          | ...=PAN                  |
+set_highpass_effect               ...               ...          | ...=HIGHPASS             |
+set_lowpass_effect                ...               ...          | ...=LOWPASS              |
 change_volume                     changevolumeby    VOLUME       |                          |
 set_volume                        setvolumeto       ...          |                          |
 clear_sound_effects               cleareffects                   |                          |
 [event]==========================================================|==========================|
-broadcast                         broadcast        BROADCAST_INPUT |                        |
-broadcast_and_wait                broadcastandwait BROADCAST_INPUT |                        |
+broadcast                         broadcast      BROADCAST_INPUT |                          |
+broadcast_and_wait                broadcastandwait  ...          |                          |
+open_link_in_new_tab              open              OPEN_LINK    | OPEN_OPTION=new tab      |
+redirect_to_link                  ...               ...          | ...=this tab             |
+open_link_in_new_window           ...               ...          | ...=new window           |
 [control]========================================================|==========================|
 wait                              wait              DURATION     |                          |
+throw                             throw             VALUE        |                          |
+resume_all                        resume                         |                          |
+pause_all                         pause                          |                          |
 stop_all                          stop                           | STOP_OPTION=all          |
 stop_this_script                  ...                            | ...=this script          |
-stop_other_scripts                ...                            | ...=other scripts in sprite|
+stop_other_scripts                ...                            | ...=other scripts in sprite |
+stop_scripts_of_myself            ...                            | ...=scripts in this target |
 delete_this_clone                 delete_this_clone              |                          |
 clone                             create_clone_of                |                          | CLONE_OPTION:control_create_clone_of_menu=_myself_
 clone                             ...               CLONE_OPTION |                          | ...=_myself_
+increment_counter                 incr_counter                   |                          |
+clear_counter                     clear_counter                  |                          |
 [sensing]========================================================|==========================|
 ask                               askandwait        QUESTION     |                          |
 set_drag_mode_draggable           setdragmode                    | DRAG_MODE=draggable      |
@@ -171,59 +187,68 @@ REPORTERS
 
 ----------------------------------------------------------------------------------------------
 VARIANT                           OPCODE            ARGS         | FIELDS             | MENUS
-[motion]=========================================================|====================| 
-x_position                        xposition                      |                    | 
-y_position                        yposition                      |                    | 
-position                          position                       |                    | 
-direction                         direction                      |                    | 
-[looks]==========================================================|====================|=
-color_effect                      geteffect                      | EFFECT=COLOR       | 
-fisheye_effect                    ...                            | ...=FISHEYE        | 
-whirl_effect                      ...                            | ...=WHIRL          | 
-pixelate_effect                   ...                            | ...=PIXELATE       | 
-mosaic_effect                     ...                            | ...=MOSAIC         | 
-brightness_effect                 ...                            | ...=BRIGHTNESS     | 
-ghost_effect                      ...                            | ...=GHOST          | 
-red_effect                        ...                            | ...=RED            | 
-green_effect                      ...                            | ...=GRREN          | 
-blue_effect                       ...                            | ...=BLUE           | 
-horizontal_shear_effect           ...                            | ...=HORIZONTAL_SHEAR| 
-vertical_shear_effect             ...                            | ...=VERTICAL_SHEAR | 
-visible                           isvisible                      |                    | 
-size                              size                           |                    | 
-costume_number                    costumenumbername              | NUMBER_NAME=number | 
-costume_name                      ...                            | ...=name           | 
-backdrop_number                   backdropnumbername             | ...=number         | 
-backdrop_name                     ...                            | ...=name           | 
-[sound]==========================================================|====================|=
-volume                            volume                         |                    | 
-[sensing]========================================================|====================|=
+[motion]=========================================================|====================|=======
+x_position                        xposition                      |                    |
+y_position                        yposition                      |                    |
+position                          position                       |                    |
+direction                         direction                      |                    |
+[looks]==========================================================|====================|
+color_effect                      geteffect                      | EFFECT=COLOR       |
+fisheye_effect                    ...                            | ...=FISHEYE        |
+whirl_effect                      ...                            | ...=WHIRL          |
+pixelate_effect                   ...                            | ...=PIXELATE       |
+mosaic_effect                     ...                            | ...=MOSAIC         |
+brightness_effect                 ...                            | ...=BRIGHTNESS     |
+ghost_effect                      ...                            | ...=GHOST          |
+red_effect                        ...                            | ...=RED            |
+green_effect                      ...                            | ...=GRREN          |
+blue_effect                       ...                            | ...=BLUE           |
+horizontal_shear_effect           ...                            | ...=HORIZONTAL_SHEAR |
+vertical_shear_effect             ...                            | ...=VERTICAL_SHEAR |
+visible                           isvisible                      |                    |
+size                              size                           |                    |
+costume_number                    costumenumbername              | NUMBER_NAME=number |
+costume_name                      ...                            | ...=name           |
+backdrop_number                   backdropnumbername             | ...=number         |
+backdrop_name                     ...                            | ...=name           |
+[sound]==========================================================|====================|
+sound_playing                     issoundplaying    SOUND_MENU   |                    | SOUND_MENU:sound_sounds_menu=make gh issue if this bothers u
+pitch_effect                      geteffect         ...          | ...=PITCH          |
+pan_effect                        ...               ...          | ...=PAN            |
+highpass_effect                   ...               ...          | ...=HIGHPASS       |
+lowpass_effect                    ...               ...          | ...=LOWPASS        |
+volume                            volume                         |                    |
+[sensing]========================================================|====================|
 distance_to_mouse_pointer         distanceto                     |                    | DISTANCETOMENU:sensing_distancetomenu=_mouse_
-distance_to                       distanceto  DISTANCETOMENU     |                    | DISTANCETOMENU:sensing_distancetomenu=_mouse_
+distance_to                       distanceto      DISTANCETOMENU |                    | DISTANCETOMENU:sensing_distancetomenu=_mouse_
 touching_mouse_pointer            touchingobject                 |                    | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_mouse_
 touching_edge                     touchingobject                 |                    | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_edge_
-touching                          touchingobject TOUCHINGOBJECTMENU|                  | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_mouse_
+touching                          touchingobject TOUCHINGOBJECTMENU |                 | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_mouse_
 key_pressed                       keypressed        KEY_OPTION   |                    | KEY_OPTION:sensing_keyoptions=any
-mouse_down                        mousedown                      |                    | 
-mouse_x                           mousex                         |                    | 
-mouse_y                           mousey                         |                    | 
-loudness                          loudness                       |                    | 
-timer                             timer                          |                    | 
-current_year                      current                        | CURRENTMENU=YEAR   | 
-current_month                     ...                            | ...=MONTH          | 
-current_date                      ...                            | ...=DATE           | 
-current_day_of_week               ...                            | ...=DAYOFWEEK      | 
-current_hour                      ...                            | ...=HOUR           | 
-current_minute                    ...                            | ...=MINUTE         | 
-current_second                    ...                            | ...=SECOND         | 
-days_since_2000                   dayssince2000                  |                    | 
-username                          username                       |                    | 
-online                            online                         |                    | 
-touching_color                    touchingcolor     COLOR        |                    | 
-color_is_touching_color           coloristouchingcolor COLOR,COLOR2|                  | 
-answer                            answer                         |                    | 
-[operator]=======================================================|====================|=
-random                            random            FROM,TO      |                    | 
-contains                          contains          STRING1,STRING2|                  |
-[music]==========================================================|====================|=
+mouse_down                        mousedown                      |                    |
+mouse_x                           mousex                         |                    |
+mouse_y                           mousey                         |                    |
+loudness                          loudness                       |                    |
+timer                             timer                          |                    |
+current_year                      current                        | CURRENTMENU=YEAR   |
+current_month                     ...                            | ...=MONTH          |
+current_date                      ...                            | ...=DATE           |
+current_day_of_week               ...                            | ...=DAYOFWEEK      |
+current_hour                      ...                            | ...=HOUR           |
+current_minute                    ...                            | ...=MINUTE         |
+current_second                    ...                            | ...=SECOND         |
+days_since_2000                   dayssince2000                  |                    |
+username                          username                       |                    |
+online                            online                         |                    |
+touching_color                    touchingcolor     COLOR        |                    |
+color_is_touching_color           coloristouchingcolor COLOR,COLOR2 |                 |
+answer                            answer                         |                    |
+[control]========================================================|====================|
+paused                            is_paused                      |                    |
+is_clone                          is_clone                       |                    |
+counter                           get_counter                    |                    |
+[operator]=======================================================|====================|
+random                            random            FROM,TO      |                    |
+contains                          contains       STRING1,STRING2 |                    |
+[music]==========================================================|====================|
 tempo                             getTempo                       |                    |
