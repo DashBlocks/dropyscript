@@ -155,6 +155,7 @@ clone                             ...               CLONE_OPTION |              
 increment_counter                 incr_counter                   |                          |
 clear_counter                     clear_counter                  |                          |
 [sensing]========================================================|==========================|
+alert                             alert             MESSAGE      |                          |
 ask                               askandwait        QUESTION     |                          |
 set_drag_mode_draggable           setdragmode                    | DRAG_MODE=draggable      |
 set_drag_mode_not_draggable       ...                            | ...=not draggable        |
@@ -220,14 +221,18 @@ lowpass_effect                    ...               ...          | ...=LOWPASS  
 volume                            volume                         |                    |
 [sensing]========================================================|====================|
 distance_to_mouse_pointer         distanceto                     |                    | DISTANCETOMENU:sensing_distancetomenu=_mouse_
-distance_to                       distanceto      DISTANCETOMENU |                    | DISTANCETOMENU:sensing_distancetomenu=_mouse_
+distance_to                       ...             DISTANCETOMENU |                    | ...=_mouse_
+distance_to                       distancetoxy      X,Y          |                    |
 touching_mouse_pointer            touchingobject                 |                    | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_mouse_
-touching_edge                     touchingobject                 |                    | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_edge_
-touching                          touchingobject TOUCHINGOBJECTMENU |                 | TOUCHINGOBJECTMENU:sensing_touchingobjectmenu=_mouse_
+touching_edge                     ...                            |                    | ...=_edge_
+touching                          ...         TOUCHINGOBJECTMENU |                    | ...=_mouse_
+prompt                            prompt           MESSAGE,VALUE |                    |
+confirm                           confirm           MESSAGE      |                    |
 key_pressed                       keypressed        KEY_OPTION   |                    | KEY_OPTION:sensing_keyoptions=any
 mouse_down                        mousedown                      |                    |
 mouse_x                           mousex                         |                    |
 mouse_y                           mousey                         |                    |
+mouse_position                    mousexy                        |                    |
 loudness                          loudness                       |                    |
 timer                             timer                          |                    |
 current_year                      current                        | CURRENTMENU=YEAR   |
@@ -249,6 +254,25 @@ is_clone                          is_clone                       |              
 counter                           get_counter                    |                    |
 [operator]=======================================================|====================|
 random                            random            FROM,TO      |                    |
+array_from_range                  nums_in_range     ...          |                    |
+in_range                          in_range          NUM,FROM,TO  |                    |
+newline                           newline                        |                    |
+to_upper                          to_case           VALUE        | CASE=upper         |
+to_lower                          ...               ...          | ...=lower          |
 contains                          contains       STRING1,STRING2 |                    |
+starts_with                       se_with          VALUE1,VALUE2 | TYPE=starts        |
+ends_with                         ...               ...          | ...=ends           |
+typeof                            typeof            VALUE        |                    |
+is_string                         is_type           ...          | TYPE=string        |
+is_number                         ...               ...          | ...=number         |
+is_boolean                        ...               ...          | ...=boolean        |
+is_array                          ...               ...          | ...=array          |
+is_object                         ...               ...          | ...=object         |
+is_custom_type                    ...               ...          | ...=custom type    |
+to_string                         cast              ...          | ...=string         |
+to_number                         ...               ...          | ...=number         |
+to_boolean                        ...               ...          | ...=boolean        |
+to_array                          ...               ...          | ...=array          |
+to_object                         ...               ...          | ...=object         |
 [music]==========================================================|====================|
 tempo                             getTempo                       |                    |
