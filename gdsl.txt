@@ -63,6 +63,7 @@ point_in_direction                pointindirection  DIRECTION    |              
 point_towards_mouse_pointer       pointtowards                   |                          | TOWARDS:motion_pointtowards_menu=_mouse_
 point_towards_random_direction    ...                            |                          | ...=_random_
 point_towards                     ...               TOWARDS      |                          | ...=_random_
+point_towards                     pointtowardsxy    X,Y          |                          |
 change_x                          changexby         DX           |                          |
 set_x                             setx              X            |                          |
 change_y                          changeyby         DY           |                          |
@@ -91,6 +92,11 @@ change_pixelate_effect            ...               ...          | ...=PIXELATE 
 change_mosaic_effect              ...               ...          | ...=MOSAIC               |
 change_brightness_effect          ...               ...          | ...=BRIGHTNESS           |
 change_ghost_effect               ...               ...          | ...=GHOST                |
+change_red_effect                 ...               ...          | ...=RED                  |
+change_green_effect               ...               ...          | ...=GRREN                |
+change_blue_effect                ...               ...          | ...=BLUE                 |
+change_horizontal_shear_effect    ...               ...          | ...=HORIZONTAL_SHEAR     |
+change_vertical_shear_effect      ...               ...          | ...=VERTICAL_SHEAR       |
 set_color_effect                  seteffectto       VALUE        | ...=COLOR                |
 set_fisheye_effect                ...               ...          | ...=FISHEYE              |
 set_whirl_effect                  ...               ...          | ...=WHIRL                |
@@ -98,6 +104,11 @@ set_pixelate_effect               ...               ...          | ...=PIXELATE 
 set_mosaic_effect                 ...               ...          | ...=MOSAIC               |
 set_brightness_effect             ...               ...          | ...=BRIGHTNESS           |
 set_ghost_effect                  ...               ...          | ...=GHOST                |
+set_red_effect                    ...               ...          | ...=RED                  |
+set_green_effect                  ...               ...          | ...=GRREN                |
+set_blue_effect                   ...               ...          | ...=BLUE                 |
+set_horizontal_shear_effect       ...               ...          | ...=HORIZONTAL_SHEAR     |
+set_vertical_shear_effect         ...               ...          | ...=VERTICAL_SHEAR       |
 clear_graphic_effects             cleargraphiceffects            |                          |
 show                              show                           |                          |
 hide                              hide                           |                          |
@@ -163,8 +174,22 @@ VARIANT                           OPCODE            ARGS         | FIELDS       
 [motion]=========================================================|====================| 
 x_position                        xposition                      |                    | 
 y_position                        yposition                      |                    | 
+position                          position                       |                    | 
 direction                         direction                      |                    | 
 [looks]==========================================================|====================|=
+color_effect                      geteffect                      | EFFECT=COLOR       | 
+fisheye_effect                    ...                            | ...=FISHEYE        | 
+whirl_effect                      ...                            | ...=WHIRL          | 
+pixelate_effect                   ...                            | ...=PIXELATE       | 
+mosaic_effect                     ...                            | ...=MOSAIC         | 
+brightness_effect                 ...                            | ...=BRIGHTNESS     | 
+ghost_effect                      ...                            | ...=GHOST          | 
+red_effect                        ...                            | ...=RED            | 
+green_effect                      ...                            | ...=GRREN          | 
+blue_effect                       ...                            | ...=BLUE           | 
+horizontal_shear_effect           ...                            | ...=HORIZONTAL_SHEAR| 
+vertical_shear_effect             ...                            | ...=VERTICAL_SHEAR | 
+visible                           isvisible                      |                    | 
 size                              size                           |                    | 
 costume_number                    costumenumbername              | NUMBER_NAME=number | 
 costume_name                      ...                            | ...=name           | 
